@@ -1,10 +1,10 @@
 # Agent skills
 
-Skills that work with any coding agent. Each skill is one folder with a `SKILL.md` that every tool below reads in the same format. Tool-specific variations, when a skill needs one, live in a subfolder named after the tool (for example `judge/claude-code/`). Nothing is tool-specific yet.
+Skills that work with any coding agent. Each skill has a `SKILL.md` that the tools below read in the same format.
 
 | Skill | What it does |
 | --- | --- |
-| [`review`](review/SKILL.md) | The whole review method in one folder: [`levels.md`](review/levels.md) briefs the reviewer (scope, risk zones, capped passes), [`judge.md`](review/judge.md) triages the findings and decides what happens next. |
+| [`review`](review/SKILL.md) | Independent review with project-specific risk zones, a separate judge and capped verification passes. |
 
 ## Install
 
