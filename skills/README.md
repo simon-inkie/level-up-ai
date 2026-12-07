@@ -1,28 +1,28 @@
 # Agent skills
 
-Skills that work with any coding agent. Each skill is one folder with a `SKILL.md` that every tool below reads in the same format. Tool-specific variations, when a skill needs one, live in a subfolder named after the tool (for example `judge/claude-code/`). Nothing is tool-specific yet.
+Skills that work with any coding agent. Each skill has a `SKILL.md` that the tools below read in the same format.
 
 | Skill | What it does |
 | --- | --- |
-| [`review-levels`](review-levels/SKILL.md) | Sets the scope for standard and deep reviews, identifies risk zones from the diff and caps follow-up passes at verification. |
-| [`judge`](judge/SKILL.md) | Independently triages findings and gives the briefer rules for accepting, fixing, rerouting, parking, escalating or halting the work. |
+| [`review`](review/SKILL.md) | Finds and describes problems: scope, project-specific risk zones, standard edge cases, the finding format and capped verification passes. Gives no verdict. |
+| [`judge`](judge/SKILL.md) | Triages each finding in fresh context and decides what the work does next: accept, fix, reroute, park, escalate or halt. |
 
 ## Install
 
-Run these from the repository root. Copy only the skills you want.
+Run these from the repository root. Install both: a review must be followed by a judge in a fresh context.
 
 **Claude Code**
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R skills/{judge,review-levels} ~/.claude/skills/
+cp -R skills/{review,judge} ~/.claude/skills/
 ```
 
 **Codex**
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R skills/{judge,review-levels} ~/.codex/skills/
+cp -R skills/{review,judge} ~/.codex/skills/
 ```
 
 **Gemini CLI and other agents**
